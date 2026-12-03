@@ -110,10 +110,7 @@ This allows page-specific fields to participate in SEO metadata without requirin
 Sites that already customize Wagtail's Promote tab can use the mixin's panel groups independently:
 
 ```python
-promote_panels = (
-    list(SeoMixin.seo_meta_panels)
-    + list(SeoMixin.seo_menu_panels)
-)
+promote_panels = list(SeoMixin.seo_meta_panels) + list(SeoMixin.seo_menu_panels)
 ```
 
 Alternatively, a page type can define its own metadata panel and use only the navigation panels:

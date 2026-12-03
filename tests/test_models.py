@@ -1,4 +1,4 @@
-from wagtail_simple_seo.models import SEOSettings, SeoMixin
+from wagtail_simple_seo.models import SeoMixin, SEOSettings
 
 
 def test_seo_settings_uses_unique_site_related_name():

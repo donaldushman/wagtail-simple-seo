@@ -1,29 +1,44 @@
+
 [build-system]
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "wagtail-simple-seo"
-version = "0.1.1"
+version = "0.1.2"
 description = "Lightweight SEO metadata and social sharing support for Wagtail."
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Donald Ushman" }]
+
 dependencies = [
     "Django>=5.2,<6.2",
     "Wagtail>=7.2,<9.0",
 ]
-license = "MIT"
-license-files = ["LICENSE"]
-authors = [{ name = "Donald Ushman" }]
+
+keywords = [
+    "django",
+    "wagtail",
+    "seo",
+    "metadata",
+    "open-graph",
+    "social-sharing",
+]
+
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Framework :: Django",
     "Framework :: Wagtail",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
 ]
 
 [project.optional-dependencies]
@@ -32,11 +47,45 @@ test = [
     "pytest-django>=4.8",
 ]
 
+dev = [
+    "pytest>=8",
+    "pytest-django>=4.8",
+    "build",
+    "twine",
+    "ruff",
+    "coverage",
+]
+
+docs = [
+    "sphinx>=8.2",
+    "sphinx-rtd-theme>=3.0",
+    "myst-parser>=4.0",
+]
+
 [project.urls]
+Homepage = "https://github.com/donaldushman/wagtail-simple-seo"
 Repository = "https://github.com/donaldushman/wagtail-simple-seo"
+Issues = "https://github.com/donaldushman/wagtail-simple-seo/issues"
+Documentation = "https://donaldushman.github.io/wagtail-simple-seo/"
+Changelog = "https://github.com/donaldushman/wagtail-simple-seo/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 include = ["wagtail_simple_seo*"]
 
 [tool.setuptools.package-data]
 wagtail_simple_seo = ["templates/**/*.html"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint.per-file-ignores]
+"**/migrations/*.py" = ["RUF012"]
+
+[tool.coverage.run]
+source = ["wagtail_simple_seo"]
+branch = true
+omit = ["*/migrations/*"]
+
+[tool.coverage.report]
+show_missing = true

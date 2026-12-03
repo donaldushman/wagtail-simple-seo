@@ -1,10 +1,15 @@
 from django import template
+
 from wagtail_simple_seo.utils import (
-    get_canonical_url, get_seo_description, get_seo_image_url,
-    get_seo_site_name, get_seo_title,
+    get_canonical_url,
+    get_seo_description,
+    get_seo_image_url,
+    get_seo_site_name,
+    get_seo_title,
 )
 
 register = template.Library()
+
 
 @register.inclusion_tag("wagtail_simple_seo/seo_meta.html")
 def seo_meta(page):
